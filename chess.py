@@ -492,7 +492,7 @@ def get_legal_mouves(piece,start_row,start_col,turn,checking):
     global white_rook_right,white_rook_left
     legal_mouve=[]
     num=None
-    start_postion=start_row*8+start_col
+    
     blocked_pawn_right=False
     blocked_pawn_left=False
     white_start_row=6
@@ -1458,7 +1458,7 @@ def moove_piece(start_row,start_col,end_row,end_col):
         
         update_bars(evaluet(boards))
         end_square=[end_col,end_row]
-        bot_chess.search(1,not white_turn,boards)
+        bot_chess.search(1,not white_turn)
         snapshot={
             "turn":white_turn,
             "boards":boards[:],
@@ -1848,7 +1848,7 @@ if __name__ == "__main__":
                     if offline_rect.collidepoint(mouse_pos):
                         game_state="playing_offline"
                         spawn_board()
-                        spawn_peaces()
+                        spawn_peaces() 
                         can_play=True
                         
                         update_bars(evaluet(boards))
